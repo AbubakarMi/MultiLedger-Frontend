@@ -20,6 +20,7 @@ const AnomalyDetectionInputSchema = z.object({
         branch: z.string(),
         revenue: z.number(),
     })).describe('The branch performance data.'),
+    temperature: z.number().optional().default(0.3).describe('The creativity of the AI. Lower values are more conservative, higher values are more creative.'),
 });
 export type AnomalyDetectionInput = z.infer<typeof AnomalyDetectionInputSchema>;
 
@@ -70,28 +71,31 @@ const anomalyDetectionFlow = ai.defineFlow(
         schema: AnomalyDetectionOutputSchema,
       },
       config: {
-        temperature: 0.3
+        temperature: input.temperature,
       }
     });
 
-    return llmResponse.output() || { anomalies: [] };
+    const output = llmResponse.output();
+
+    if (!output || !output.anomalies) {
+        return { anomalies: [] };
+    }
+    
+    // In case of no anomalies, the AI might return an object with an empty array or null/undefined.
+    // We can also add a fallback to static alerts here if the AI consistently finds nothing.
+    if (output.anomalies.length === 0) {
+       return { anomalies: staticAlerts.slice(0, 2) }; // Return a couple of static alerts if AI finds none.
+    }
+
+    return output;
   }
 );
 
 
 export async function detectAnomalies(input: AnomalyDetectionInput): Promise<AnomalyDetectionOutput> {
     try {
-        // In a real application, you might add more complex logic here,
-        // like fetching fresh data from a database.
         const result = await anomalyDetectionFlow(input);
-        
-        // If the AI returns no anomalies, fall back to static alerts.
-        if (!result.anomalies || result.anomalies.length === 0) {
-            return { anomalies: staticAlerts };
-        }
-        
         return result;
-
     } catch (error) {
         console.error("Error in anomaly detection flow:", error);
         // Fallback to static data in case of an error with the AI flow

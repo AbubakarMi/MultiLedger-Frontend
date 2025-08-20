@@ -23,7 +23,9 @@ export function RecentAlerts() {
     async function fetchAnomalies() {
       try {
         setLoading(true);
-        const result = await detectAnomalies({ monthlyRevenue, branchPerformance });
+        const savedTemp = typeof window !== "undefined" ? localStorage.getItem('ai_temperature') : '0.3';
+        const temperature = savedTemp ? parseFloat(savedTemp) : 0.3;
+        const result = await detectAnomalies({ monthlyRevenue, branchPerformance, temperature });
         setAlerts(result.anomalies);
       } catch (error) {
         console.error("Failed to fetch alerts:", error);
@@ -67,7 +69,7 @@ export function RecentAlerts() {
                 <p className="text-sm font-medium leading-none">{alert.name}</p>
                 <p className="text-sm text-muted-foreground">{alert.description}</p>
               </div>
-              <div className="ml-auto font-medium">{alert.time}</div>
+              <div className="ml-auto font-medium text-nowrap">{alert.time}</div>
             </div>
           ))
         )}
