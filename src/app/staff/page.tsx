@@ -8,11 +8,14 @@ import { MoreHorizontal } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { staffData } from '@/data/mock-data';
+import { staffData as initialStaffData } from '@/data/mock-data';
 import Link from 'next/link';
+import { AddStaffDialog } from '@/components/staff/add-staff-dialog';
+import type { Staff } from '@/data/mock-data';
 
 export default function StaffPage() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [staffData, setStaffData] = useState<Staff[]>(initialStaffData);
 
   const filteredStaff = useMemo(() =>
     staffData.filter(staff =>
@@ -20,8 +23,17 @@ export default function StaffPage() {
       staff.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       staff.branch.toLowerCase().includes(searchTerm.toLowerCase())
     ),
-    [searchTerm]
+    [searchTerm, staffData]
   );
+
+  const handleAddStaff = (newStaff: Omit<Staff, 'id' | 'joinDate'>) => {
+    const newStaffMember: Staff = {
+        ...newStaff,
+        id: `EMP${(staffData.length + 1).toString().padStart(3, '0')}`,
+        joinDate: new Date().toISOString().split('T')[0],
+    };
+    setStaffData(prevStaff => [...prevStaff, newStaffMember]);
+  };
    
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -51,7 +63,7 @@ export default function StaffPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
             className="max-w-sm"
           />
-          <Button>Add New Staff</Button>
+          <AddStaffDialog onStaffAdd={handleAddStaff} />
         </div>
          <div className="rounded-md border">
             <Table>

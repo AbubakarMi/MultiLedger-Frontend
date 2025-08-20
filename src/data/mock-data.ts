@@ -1,3 +1,14 @@
+export type Staff = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  branch: string;
+  status: "Active" | "On Leave" | "Terminated";
+  joinDate: string;
+  phone: string;
+};
+
 export const monthlyRevenue = [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
   { name: "Feb", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -38,7 +49,7 @@ export const recentAlerts = [
   },
 ];
 
-export const staffData = [
+export const staffData: Staff[] = [
   { id: "EMP001", name: "Olivia Martin", email: "olivia.m@clarity.com", role: "Branch Manager", branch: "North", status: "Active", joinDate: "2022-01-15", phone: "123-456-7890" },
   { id: "EMP002", name: "Liam Garcia", email: "liam.g@clarity.com", role: "Finance Officer", branch: "South", status: "Active", joinDate: "2021-11-20", phone: "123-456-7891" },
   { id: "EMP003", name: "Sophia Rodriguez", email: "sophia.r@clarity.com", role: "HR Officer", branch: "East", status: "On Leave", joinDate: "2023-03-10", phone: "123-456-7892" },
