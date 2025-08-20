@@ -2,7 +2,6 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { RevenueChart } from "@/components/dashboard/revenue-chart";
 import { BranchPerformanceChart } from "@/components/dashboard/branch-performance-chart";
 import { RecentAlerts } from "@/components/dashboard/recent-alerts";
-import { AnomalyDetector } from "@/components/dashboard/anomaly-detector";
 import {
   DollarSign,
   TrendingUp,
@@ -47,11 +46,8 @@ export default function DashboardPage() {
             <BranchPerformanceChart />
         </div>
       </div>
-       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <div className="lg:col-span-4">
-          <AnomalyDetector />
-        </div>
-        <div className="lg:col-span-3">
+       <div className="grid gap-4 md:grid-cols-1">
+        <div>
           <RecentAlerts />
         </div>
       </div>
