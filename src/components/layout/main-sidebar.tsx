@@ -27,7 +27,7 @@ import { Button } from "../ui/button";
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard", roles: ['Super Admin', 'Admin', 'Branch Manager', 'Finance Officer', 'HR Officer', 'Auditor'] },
   { href: "/branches", icon: Building2, label: "Branches", roles: ['Super Admin', 'Admin', 'Auditor'] },
-  { href: "/staff", icon: Users, label: "Staff", roles: ['Super Admin', 'Admin', 'HR Officer', 'Branch Manager'] },
+  { href: "/staff", icon: Users, label: "Staff", roles: ['Super Admin'] },
   { href: "/finance", icon: CircleDollarSign, label: "Finance", roles: ['Super Admin', 'Admin', 'Finance Officer', 'Auditor'] },
   { href: "/reports", icon: BarChart3, label: "Reports", roles: ['Super Admin', 'Admin', 'Auditor', 'Finance Officer'] },
 ];
