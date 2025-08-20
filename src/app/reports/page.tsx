@@ -1,15 +1,91 @@
+"use client"
+import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { Download, FileText } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DatePicker } from "@/components/reports/date-picker";
+
+const generatedReports = [
+  { id: "REP001", name: "Q2 2024 Financial Summary", date: "2024-07-01", type: "Financial" },
+  { id: "REP002", name: "June 2024 Expense Report", date: "2024-07-02", type: "Expense" },
+  { id: "REP003", name: "H1 2024 Branch Performance", date: "2024-07-05", type: "Performance" },
+  { id: "REP004", name: "Q2 2024 Attendance Analysis", date: "2024-07-08", type: "HR" },
+];
 
 export default function ReportsPage() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Reports & Analytics</CardTitle>
-        <CardDescription>Visualize financial data and generate reports.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p>Reports and analytics features will be implemented here.</p>
-      </CardContent>
-    </Card>
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>Generate New Report</CardTitle>
+          <CardDescription>Create custom reports based on your needs.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-2">
+                <Select>
+                <SelectTrigger>
+                    <SelectValue placeholder="Select Report Type" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="financial">Financial Summary</SelectItem>
+                    <SelectItem value="expense">Expense Report</SelectItem>
+                    <SelectItem value="revenue">Revenue Analysis</SelectItem>
+                    <SelectItem value="performance">Branch Performance</SelectItem>
+                    <SelectItem value="hr">HR & Attendance</SelectItem>
+                </SelectContent>
+                </Select>
+            </div>
+            <div className="space-y-2">
+                <DatePicker placeholder="Start Date" />
+            </div>
+            <div className="space-y-2">
+                <DatePicker placeholder="End Date" />
+            </div>
+            <Button className="w-full lg:w-auto self-end">
+                <FileText className="mr-2 h-4 w-4" /> Generate Report
+            </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Generated Reports</CardTitle>
+          <CardDescription>Download previously generated reports.</CardDescription>
+        </CardHeader>
+        <CardContent>
+           <div className="rounded-md border">
+            <Table>
+                <TableHeader>
+                <TableRow>
+                    <TableHead>Report ID</TableHead>
+                    <TableHead>Report Name</TableHead>
+                    <TableHead>Date Generated</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+                </TableHeader>
+                <TableBody>
+                {generatedReports.map((report) => (
+                    <TableRow key={report.id}>
+                    <TableCell className="font-medium">{report.id}</TableCell>
+                    <TableCell>{report.name}</TableCell>
+                    <TableCell>{report.date}</TableCell>
+                    <TableCell>{report.type}</TableCell>
+                    <TableCell className="text-right">
+                        <Button variant="outline" size="sm">
+                            <Download className="mr-2 h-4 w-4" />
+                            Download
+                        </Button>
+                    </TableCell>
+                    </TableRow>
+                ))}
+                </TableBody>
+            </Table>
+           </div>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

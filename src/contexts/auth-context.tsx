@@ -12,6 +12,12 @@ import { User, UserRole, AuthContextType } from "@/hooks/use-auth";
 
 // Mock users with different roles
 const mockUsers: { [key: string]: User } = {
+  "super@clarity.com": {
+    uid: "0",
+    email: "super@clarity.com",
+    displayName: "Super Admin",
+    role: "Super Admin",
+  },
   "admin@clarity.com": {
     uid: "1",
     email: "admin@clarity.com",
@@ -66,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           localStorage.setItem("clarity_user", email);
           resolve();
         } else {
-          reject(new Error("Invalid credentials. Try admin@clarity.com or manager@clarity.com"));
+          reject(new Error("Invalid credentials. Try super@clarity.com, admin@clarity.com or manager@clarity.com"));
         }
         setLoading(false);
       }, 1000);
