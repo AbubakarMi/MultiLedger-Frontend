@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart, ResponsiveContainer, Tooltip, Cell, Legend } from "recharts"
+import { Pie, PieChart, Sector } from "recharts"
+
 import {
   Card,
   CardContent,
@@ -9,53 +10,105 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
 import { branchPerformance } from "@/data/mock-data"
+import { useTheme } from "next-themes"
 
-const COLORS = [
-    'hsl(var(--chart-1))',
-    'hsl(var(--chart-2))',
-    'hsl(var(--chart-3))',
-    'hsl(var(--chart-4))',
-    'hsl(var(--chart-5))',
-];
+const chartConfig = {
+  revenue: {
+    label: "Revenue",
+  },
+  north: {
+    label: "North",
+    color: "hsl(var(--chart-1))",
+  },
+  south: {
+    label: "South",
+    color: "hsl(var(--chart-2))",
+  },
+  east: {
+    label: "East",
+    color: "hsl(var(--chart-3))",
+  },
+  west: {
+    label: "West",
+    color: "hsl(var(--chart-4))",
+  },
+  central: {
+    label: "Central",
+    color: "hsl(var(--chart-5))",
+  },
+}
 
 export function BranchPerformanceChart() {
+    const { theme } = useTheme()
+    const [activeBranch, setActiveBranch] = React.useState(branchPerformance[0].branch)
+
+    const activeIndex = React.useMemo(
+        () => branchPerformance.findIndex((item) => item.branch === activeBranch),
+        [activeBranch]
+    )
+    const totalRevenue = React.useMemo(
+        () => branchPerformance.reduce((acc, curr) => acc + curr.revenue, 0),
+        []
+    )
+
+
   return (
-    <Card>
+    <Card className="flex flex-col">
       <CardHeader>
         <CardTitle>Branch Performance</CardTitle>
-        <CardDescription>Revenue distribution by branch</CardDescription>
+        <CardDescription>Revenue distribution by branch - Last 30 days</CardDescription>
       </CardHeader>
-      <CardContent>
-        <ResponsiveContainer width="100%" height={350}>
+      <CardContent className="flex-1 pb-0">
+        <ChartContainer
+          config={chartConfig}
+          className="mx-auto aspect-square max-h-[300px]"
+        >
           <PieChart>
-            <Tooltip
-              cursor={{ fill: 'hsla(var(--muted))' }}
-              contentStyle={{
-                backgroundColor: 'hsl(var(--background))',
-                border: '1px solid hsl(var(--border))',
-                borderRadius: 'var(--radius)',
-              }}
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel />}
             />
             <Pie
               data={branchPerformance}
-              cx="50%"
-              cy="50%"
-              labelLine={false}
-              outerRadius={120}
-              fill="#8884d8"
               dataKey="revenue"
               nameKey="branch"
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-            >
-              {branchPerformance.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-              ))}
-            </Pie>
-            <Legend />
+              innerRadius={60}
+              strokeWidth={5}
+              activeIndex={activeIndex}
+              activeShape={({ outerRadius = 0, ...props }) => (
+                 <g>
+                    <Sector {...props} outerRadius={outerRadius + 10} />
+                    <Sector
+                        {...props}
+                        outerRadius={outerRadius}
+                        innerRadius={60}
+                        fill={theme === 'dark' ? 'hsla(var(--muted-foreground), 0.3)' : 'hsla(var(--muted-foreground), 0.1)'}
+                    />
+                </g>
+              )}
+              onMouseEnter={(_, index) => {
+                setActiveBranch(branchPerformance[index].branch)
+              }}
+            />
           </PieChart>
-        </ResponsiveContainer>
+        </ChartContainer>
       </CardContent>
+       <CardContent className="flex-1 pb-4">
+         <div className="flex flex-col items-center justify-center mt-4">
+             <span className="font-bold text-2xl">
+              ₦{branchPerformance[activeIndex].revenue.toLocaleString()}
+            </span>
+             <span className="text-sm text-muted-foreground">
+              {activeBranch} ({((branchPerformance[activeIndex].revenue / totalRevenue) * 100).toFixed(1)}%)
+            </span>
+          </div>
+       </CardContent>
     </Card>
   )
 }
