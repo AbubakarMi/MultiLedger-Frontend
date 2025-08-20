@@ -1,5 +1,7 @@
+
 "use client"
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -7,15 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { MoreHorizontal } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from '@/components/ui/button';
-
-const branchData = [
-  { id: "BRN001", name: "North", manager: "Olivia Martin", employees: 25, status: "Active", location: "New York, USA" },
-  { id: "BRN002", name: "South", manager: "Liam Garcia", employees: 18, status: "Active", location: "Houston, USA" },
-  { id: "BRN003", name: "East", manager: "Sophia Rodriguez", employees: 32, status: "Active", location: "Miami, USA" },
-  { id: "BRN004", name: "West", manager: "Noah Martinez", employees: 21, status: "Inactive", location: "Los Angeles, USA" },
-  { id: "BRN005", name: "Central", manager: "Ava Wilson", employees: 45, status: "Active", location: "Chicago, USA" },
-  { id: "BRN006", name: "Mountain", manager: "James Brown", employees: 15, status: "Active", location: "Denver, USA" },
-];
+import { branchData } from '@/data/mock-data';
 
 export default function BranchesPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -68,7 +62,7 @@ export default function BranchesPage() {
                     <TableCell>{branch.location}</TableCell>
                     <TableCell className="text-center">{branch.employees}</TableCell>
                     <TableCell className="text-center">
-                        <Badge variant={branch.status === "Active" ? "default" : "destructive"} className="bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400 border-green-500/20">
+                        <Badge variant={branch.status === "Active" ? "default" : "destructive"} className={branch.status === "Active" ? "bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400 border-green-500/20" : ""}>
                            {branch.status}
                         </Badge>
                     </TableCell>
@@ -82,7 +76,7 @@ export default function BranchesPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem>View Details</DropdownMenuItem>
+                            <Link href={`/branches/${branch.id}`} passHref><DropdownMenuItem>View Details</DropdownMenuItem></Link>
                             <DropdownMenuItem>Edit</DropdownMenuItem>
                             <DropdownMenuItem className="text-destructive">Deactivate</DropdownMenuItem>
                         </DropdownMenuContent>

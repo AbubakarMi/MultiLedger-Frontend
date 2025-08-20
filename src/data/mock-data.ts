@@ -1,3 +1,4 @@
+
 export type Staff = {
   id: string;
   name: string;
@@ -55,7 +56,7 @@ export const staffData: Staff[] = [
   { id: "EMP003", name: "Sophia Rodriguez", email: "sophia.r@clarity.com", role: "HR Officer", branch: "East", status: "On Leave", joinDate: "2023-03-10", phone: "123-456-7892" },
   { id: "EMP004", name: "Noah Martinez", email: "noah.m@clarity.com", role: "Staff", branch: "West", status: "Active", joinDate: "2023-05-22", phone: "123-456-7893" },
   { id: "EMP005", name: "Ava Wilson", email: "ava.w@clarity.com", role: "Auditor", branch: "Central", status: "Terminated", joinDate: "2020-07-18", phone: "123-456-7894" },
-  { id: "EMP006", name: "James Brown", email: "james.b@clarity.com", role: "Staff", branch: "Mountain", status: "Active", joinDate: "2023-09-01", phone: "123-456-7895" },
+  { id: "EMP006", name: "James Brown", email: "james.b@clarity.com", role: "Staff", branch: "North", status: "Active", joinDate: "2023-09-01", phone: "123-456-7895" },
 ];
 
 export const attendanceData: { [key: string]: { date: string, status: "Present" | "Absent" | "Late" }[] } = {
@@ -70,3 +71,20 @@ export const attendanceData: { [key: string]: { date: string, status: "Present" 
     { date: "2024-07-01", status: "Present" }, { date: "2024-07-02", status: "Late" },
   ]
 };
+
+export type Branch = {
+  id: string;
+  name: string;
+  manager: string;
+  employees: number;
+  status: "Active" | "Inactive";
+  location: string;
+};
+
+export const branchData: Branch[] = [
+  { id: "BRN001", name: "North", manager: "Olivia Martin", employees: 25, status: "Active", location: "New York, USA" },
+  { id: "BRN002", name: "South", manager: "Liam Garcia", employees: 18, status: "Active", location: "Houston, USA" },
+  { id: "BRN003", name: "East", manager: "Sophia Rodriguez", employees: 32, status: "Active", location: "Miami, USA" },
+  { id: "BRN004", name: "West", manager: "Noah Martinez", employees: 21, status: "Inactive", location: "Los Angeles, USA" },
+  { id: "BRN005", name: "Central", manager: "Ava Wilson", employees: 45, status: "Active", location: "Chicago, USA" },
+];
