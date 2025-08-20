@@ -94,7 +94,7 @@ export default function FinancePage() {
                                 </Badge>
                                 </TableCell>
                                 <TableCell className={`text-right ${t.amount > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                                    ${t.amount.toFixed(2)}
+                                    ₦{t.amount.toFixed(2)}
                                 </TableCell>
                                 <TableCell className="text-center">{getStatusBadge(t.status)}</TableCell>
                             </TableRow>
@@ -128,7 +128,7 @@ export default function FinancePage() {
                                 <TableCell>{i.id}</TableCell>
                                 <TableCell>{i.client}</TableCell>
                                 <TableCell>{i.date}</TableCell>
-                                <TableCell className="text-right">${i.amount.toFixed(2)}</TableCell>
+                                <TableCell className="text-right">₦{i.amount.toFixed(2)}</TableCell>
                                 <TableCell className="text-center">{getStatusBadge(i.status)}</TableCell>
                                 <TableCell className="text-right">
                                     <Button variant="outline" size="sm">

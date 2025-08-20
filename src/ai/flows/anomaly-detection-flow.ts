@@ -53,12 +53,12 @@ const anomalyDetectionFlow = ai.defineFlow(
       Here is the data:
       Monthly Revenue:
       {{#each monthlyRevenue}}
-      - {{name}}: \${{total}}
+      - {{name}}: ₦{{total}}
       {{/each}}
 
       Branch Performance (Revenue):
       {{#each branchPerformance}}
-      - {{branch}}: \${{revenue}}
+      - {{branch}}: ₦{{revenue}}
       {{/each}}
     `;
 

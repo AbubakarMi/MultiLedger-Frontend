@@ -15,19 +15,19 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="Total Revenue"
-          value="$45,231.89"
+          value="₦45,231.89"
           description="+20.1% from last month"
           Icon={DollarSign}
         />
         <StatCard
           title="Total Expenses"
-          value="$21,123.45"
+          value="₦21,123.45"
           description="+12.5% from last month"
           Icon={TrendingDown}
         />
         <StatCard
           title="Profit"
-          value="$24,108.44"
+          value="₦24,108.44"
           description="+35.3% from last month"
           Icon={TrendingUp}
         />
