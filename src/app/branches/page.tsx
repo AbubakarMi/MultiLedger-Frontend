@@ -9,10 +9,12 @@ import { Badge } from "@/components/ui/badge";
 import { MoreHorizontal } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from '@/components/ui/button';
-import { branchData } from '@/data/mock-data';
+import { branchData as initialBranchData } from '@/data/mock-data';
 
 export default function BranchesPage() {
   const [searchTerm, setSearchTerm] = useState("");
+  // In a real app, you might fetch this data and manage it with a global state manager
+  const [branchData, setBranchData] = useState(initialBranchData);
 
   const filteredBranches = useMemo(() =>
     branchData.filter(branch =>
@@ -20,7 +22,7 @@ export default function BranchesPage() {
       branch.manager.toLowerCase().includes(searchTerm.toLowerCase()) ||
       branch.location.toLowerCase().includes(searchTerm.toLowerCase())
     ),
-    [searchTerm]
+    [searchTerm, branchData]
   );
 
   return (
@@ -76,8 +78,7 @@ export default function BranchesPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <Link href={`/branches/${branch.id}`} passHref><DropdownMenuItem>View Details</DropdownMenuItem></Link>
-                            <DropdownMenuItem>Edit</DropdownMenuItem>
+                            <Link href={`/branches/${branch.id}`} passHref><DropdownMenuItem>View/Edit Details</DropdownMenuItem></Link>
                             <DropdownMenuItem className="text-destructive">Deactivate</DropdownMenuItem>
                         </DropdownMenuContent>
                         </DropdownMenu>

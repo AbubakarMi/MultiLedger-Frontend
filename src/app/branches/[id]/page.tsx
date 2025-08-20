@@ -1,26 +1,55 @@
 
 "use client";
 
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { branchData, staffData } from '@/data/mock-data';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Users, User, MapPin } from 'lucide-react';
+import { ArrowLeft, Users, User, MapPin, Edit } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
 
 export default function BranchDetailPage() {
   const params = useParams();
+  const { toast } = useToast();
   const branchId = params.id as string;
   
-  const branch = branchData.find(b => b.id === branchId);
+  // Since we're editing, we need to manage the data in state.
+  // For a real app, this would come from a data store.
+  const initialBranch = branchData.find(b => b.id === branchId);
+  const [branch, setBranch] = useState(initialBranch);
+  const [isEditing, setIsEditing] = useState(false);
+
   const branchStaff = staffData.filter(s => s.branch === branch?.name);
 
   if (!branch) {
     return <div>Branch not found</div>;
+  }
+  
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setBranch(prev => prev ? { ...prev, [id]: value } : null);
+  };
+  
+  const handleSelectChange = (id: string, value: string) => {
+     setBranch(prev => prev ? { ...prev, [id]: value } : null);
+  }
+
+  const handleSave = () => {
+    // In a real app, you'd send this data to your backend.
+    // For now, we just update the local state.
+    toast({
+        title: "Branch Updated",
+        description: `${branch.name} branch details have been successfully saved.`,
+    })
+    setIsEditing(false);
   }
 
   return (
@@ -35,14 +64,44 @@ export default function BranchDetailPage() {
             <CardHeader>
                 <div className="flex justify-between items-start">
                     <div>
-                        <CardTitle className="text-3xl">{branch.name} Branch</CardTitle>
+                        {isEditing ? (
+                            <div className='space-y-2'>
+                                <Label htmlFor="name">Branch Name</Label>
+                                <Input id="name" value={branch.name} onChange={handleInputChange} className="text-3xl h-12" />
+                            </div>
+                        ) : (
+                          <CardTitle className="text-3xl">{branch.name} Branch</CardTitle>
+                        )}
                         <CardDescription className="flex items-center gap-2 mt-1">
-                            <MapPin className="h-4 w-4" /> {branch.location}
+                            <MapPin className="h-4 w-4" />
+                             {isEditing ? (
+                                <Input id="location" value={branch.location} onChange={handleInputChange} />
+                            ) : (
+                               <span>{branch.location}</span>
+                            )}
                         </CardDescription>
                     </div>
-                    <Badge variant={branch.status === "Active" ? "default" : "destructive"} className={branch.status === "Active" ? "bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400 border-green-500/20" : ""}>
-                        {branch.status}
-                    </Badge>
+                    <div className="flex flex-col items-end gap-2">
+                        <Button onClick={() => setIsEditing(!isEditing)} variant={isEditing ? 'outline' : 'default'}>
+                            <Edit className="mr-2 h-4 w-4" />
+                            {isEditing ? "Cancel" : "Edit Branch"}
+                        </Button>
+                        {isEditing ? (
+                             <Select value={branch.status} onValueChange={(value) => handleSelectChange('status', value)}>
+                                <SelectTrigger className="w-[120px]">
+                                    <SelectValue placeholder="Select status" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="Active">Active</SelectItem>
+                                    <SelectItem value="Inactive">Inactive</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        ) : (
+                            <Badge variant={branch.status === "Active" ? "default" : "destructive"} className={branch.status === "Active" ? "bg-green-500/20 text-green-700 dark:bg-green-500/10 dark:text-green-400 border-green-500/20" : ""}>
+                                {branch.status}
+                            </Badge>
+                        )}
+                    </div>
                 </div>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -51,7 +110,11 @@ export default function BranchDetailPage() {
                         <User className="h-5 w-5 text-muted-foreground" />
                         <div>
                             <span className="text-muted-foreground">Manager:</span>
-                            <p className="font-semibold">{branch.manager}</p>
+                             {isEditing ? (
+                                <Input id="manager" value={branch.manager} onChange={handleInputChange} />
+                            ) : (
+                                <p className="font-semibold">{branch.manager}</p>
+                            )}
                         </div>
                     </div>
                      <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
@@ -102,6 +165,11 @@ export default function BranchDetailPage() {
                     </div>
                 </div>
             </CardContent>
+             {isEditing && (
+                <CardFooter>
+                    <Button onClick={handleSave}>Save Changes</Button>
+                </CardFooter>
+            )}
         </Card>
     </div>
   );
