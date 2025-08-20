@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -22,24 +23,24 @@ const chartConfig = {
   revenue: {
     label: "Revenue",
   },
-  north: {
-    label: "North",
+  lagos: {
+    label: "Lagos",
     color: "hsl(var(--chart-1))",
   },
-  south: {
-    label: "South",
+  abuja: {
+    label: "Abuja",
     color: "hsl(var(--chart-2))",
   },
-  east: {
-    label: "East",
+  'port harcourt': {
+    label: "Port Harcourt",
     color: "hsl(var(--chart-3))",
   },
-  west: {
-    label: "West",
+  ibadan: {
+    label: "Ibadan",
     color: "hsl(var(--chart-4))",
   },
-  central: {
-    label: "Central",
+  kano: {
+    label: "Kano",
     color: "hsl(var(--chart-5))",
   },
 }

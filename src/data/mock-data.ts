@@ -20,11 +20,11 @@ export const monthlyRevenue = [
 ];
 
 export const branchPerformance = [
-  { branch: "North", revenue: 40000, fill: "var(--color-north)" },
-  { branch: "South", revenue: 30000, fill: "var(--color-south)" },
-  { branch: "East", revenue: 27800, fill: "var(--color-east)" },
-  { branch: "West", revenue: 18900, fill: "var(--color-west)" },
-  { branch: "Central", revenue: 23900, fill: "var(--color-central)" },
+  { branch: "Lagos", revenue: 40000, fill: "var(--color-north)" },
+  { branch: "Abuja", revenue: 30000, fill: "var(--color-south)" },
+  { branch: "Port Harcourt", revenue: 27800, fill: "var(--color-east)" },
+  { branch: "Ibadan", revenue: 18900, fill: "var(--color-west)" },
+  { branch: "Kano", revenue: 23900, fill: "var(--color-central)" },
 ];
 
 export const recentAlerts = [
@@ -35,7 +35,7 @@ export const recentAlerts = [
   },
   {
     name: "Low Attendance",
-    description: "North branch attendance is at 75% today.",
+    description: "Lagos branch attendance is at 75% today.",
     time: "30m ago",
   },
   {
@@ -45,18 +45,18 @@ export const recentAlerts = [
   },
   {
     name: "New Staff Added",
-    description: "Olivia Martin has been added to the East branch.",
+    description: "Chinedu Nwosu has been added to the Port Harcourt branch.",
     time: "2h ago",
   },
 ];
 
 export const staffData: Staff[] = [
-  { id: "EMP001", name: "Olivia Martin", email: "olivia.m@clarity.com", role: "Branch Manager", branch: "North", status: "Active", joinDate: "2022-01-15", phone: "123-456-7890" },
-  { id: "EMP002", name: "Liam Garcia", email: "liam.g@clarity.com", role: "Finance Officer", branch: "South", status: "Active", joinDate: "2021-11-20", phone: "123-456-7891" },
-  { id: "EMP003", name: "Sophia Rodriguez", email: "sophia.r@clarity.com", role: "HR Officer", branch: "East", status: "On Leave", joinDate: "2023-03-10", phone: "123-456-7892" },
-  { id: "EMP004", name: "Noah Martinez", email: "noah.m@clarity.com", role: "Staff", branch: "West", status: "Active", joinDate: "2023-05-22", phone: "123-456-7893" },
-  { id: "EMP005", name: "Ava Wilson", email: "ava.w@clarity.com", role: "Auditor", branch: "Central", status: "Terminated", joinDate: "2020-07-18", phone: "123-456-7894" },
-  { id: "EMP006", name: "James Brown", email: "james.b@clarity.com", role: "Staff", branch: "North", status: "Active", joinDate: "2023-09-01", phone: "123-456-7895" },
+  { id: "EMP001", name: "Adeola Okoro", email: "adeola.o@clarity.com", role: "Branch Manager", branch: "Lagos", status: "Active", joinDate: "2022-01-15", phone: "0801-234-5678" },
+  { id: "EMP002", name: "Emeka Adebayo", email: "emeka.a@clarity.com", role: "Finance Officer", branch: "Abuja", status: "Active", joinDate: "2021-11-20", phone: "0802-345-6789" },
+  { id: "EMP003", name: "Zainab Ibrahim", email: "zainab.i@clarity.com", role: "HR Officer", branch: "Port Harcourt", status: "On Leave", joinDate: "2023-03-10", phone: "0803-456-7890" },
+  { id: "EMP004", name: "Tunde Bello", email: "tunde.b@clarity.com", role: "Staff", branch: "Ibadan", status: "Active", joinDate: "2023-05-22", phone: "0804-567-8901" },
+  { id: "EMP005", name: "Funmilayo Okeke", email: "funmilayo.o@clarity.com", role: "Auditor", branch: "Kano", status: "Terminated", joinDate: "2020-07-18", phone: "0805-678-9012" },
+  { id: "EMP006", name: "Chinedu Nwosu", email: "chinedu.n@clarity.com", role: "Staff", branch: "Lagos", status: "Active", joinDate: "2023-09-01", phone: "0806-789-0123" },
 ];
 
 export const attendanceData: { [key: string]: { date: string, status: "Present" | "Absent" | "Late" }[] } = {
@@ -82,9 +82,9 @@ export type Branch = {
 };
 
 export const branchData: Branch[] = [
-  { id: "BRN001", name: "North", manager: "Olivia Martin", employees: 25, status: "Active", location: "New York, USA" },
-  { id: "BRN002", name: "South", manager: "Liam Garcia", employees: 18, status: "Active", location: "Houston, USA" },
-  { id: "BRN003", name: "East", manager: "Sophia Rodriguez", employees: 32, status: "Active", location: "Miami, USA" },
-  { id: "BRN004", name: "West", manager: "Noah Martinez", employees: 21, status: "Inactive", location: "Los Angeles, USA" },
-  { id: "BRN005", name: "Central", manager: "Ava Wilson", employees: 45, status: "Active", location: "Chicago, USA" },
+  { id: "BRN001", name: "Lagos", manager: "Adeola Okoro", employees: 25, status: "Active", location: "Victoria Island, Lagos" },
+  { id: "BRN002", name: "Abuja", manager: "Emeka Adebayo", employees: 18, status: "Active", location: "Wuse II, Abuja" },
+  { id: "BRN003", name: "Port Harcourt", manager: "Zainab Ibrahim", employees: 32, status: "Active", location: "GRA Phase 2, Port Harcourt" },
+  { id: "BRN004", name: "Ibadan", manager: "Tunde Bello", employees: 21, status: "Inactive", location: "Bodija, Ibadan" },
+  { id: "BRN005", name: "Kano", manager: "Funmilayo Okeke", employees: 45, status: "Active", location: "Nassarawa, Kano" },
 ];

@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react";
@@ -87,7 +88,7 @@ export function AddStaffDialog({ onStaffAdd }: AddStaffDialogProps) {
                 <FormItem>
                   <FormLabel>Full Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Adeola Okoro" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -100,7 +101,7 @@ export function AddStaffDialog({ onStaffAdd }: AddStaffDialogProps) {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="name@company.com" {...field} />
+                    <Input type="email" placeholder="name@clarity.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -113,7 +114,7 @@ export function AddStaffDialog({ onStaffAdd }: AddStaffDialogProps) {
                 <FormItem>
                   <FormLabel>Phone</FormLabel>
                   <FormControl>
-                    <Input placeholder="123-456-7890" {...field} />
+                    <Input placeholder="0801-234-5678" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -139,7 +140,7 @@ export function AddStaffDialog({ onStaffAdd }: AddStaffDialogProps) {
                 <FormItem>
                   <FormLabel>Branch</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., North, South" {...field} />
+                    <Input placeholder="e.g., Lagos, Abuja" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
