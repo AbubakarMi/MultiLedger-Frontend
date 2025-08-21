@@ -2,7 +2,7 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart, Sector } from "recharts"
+import { Pie, PieChart, Sector, Cell } from "recharts"
 
 import {
   Card,
@@ -99,9 +99,15 @@ export function BranchPerformanceChart() {
                             </g>
                         )}
                         onMouseEnter={(_, index) => {
-                            setActiveIndex(index)
+                            if (index !== null) {
+                                setActiveIndex(index)
+                            }
                         }}
-                    />
+                    >
+                         {chartData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={chartConfig[entry.branch.toLowerCase() as keyof typeof chartConfig]?.color || "hsl(var(--muted))"} />
+                        ))}
+                    </Pie>
                      <ChartLegend
                         content={<ChartLegendContent nameKey="branch" />}
                         className="-mt-2"
