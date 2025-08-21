@@ -78,6 +78,7 @@ export default function BranchesPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                            <Link href={`/branches/${branch.id}/dashboard`} passHref><DropdownMenuItem>View Dashboard</DropdownMenuItem></Link>
                             <Link href={`/branches/${branch.id}`} passHref><DropdownMenuItem>View/Edit Details</DropdownMenuItem></Link>
                             <DropdownMenuItem className="text-destructive">Deactivate</DropdownMenuItem>
                         </DropdownMenuContent>
