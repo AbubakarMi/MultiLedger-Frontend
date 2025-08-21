@@ -15,6 +15,9 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  ChartConfig
 } from "@/components/ui/chart"
 import { branchPerformance } from "@/data/mock-data"
 import { useTheme } from "next-themes"
@@ -31,7 +34,7 @@ const chartConfig = {
     label: "Abuja",
     color: "hsl(var(--chart-2))",
   },
-  'port harcourt': {
+  "port harcourt": {
     label: "Port Harcourt",
     color: "hsl(var(--chart-3))",
   },
@@ -43,22 +46,69 @@ const chartConfig = {
     label: "Kano",
     color: "hsl(var(--chart-5))",
   },
+} satisfies ChartConfig;
+
+const ActiveDonutChart = ({ data }: { data: typeof branchPerformance }) => {
+    const id = "pie-interactive"
+    const { theme } = useTheme()
+    const [activeIndex, setActiveIndex] = React.useState(0)
+
+    const totalRevenue = React.useMemo(
+        () => data.reduce((acc, curr) => acc + curr.revenue, 0),
+        [data]
+    )
+
+    return (
+        <div className="w-full h-[300px] relative">
+            <ChartContainer
+            id={id}
+            config={chartConfig}
+            className="mx-auto aspect-square h-full"
+            >
+                <PieChart>
+                    <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent hideLabel />}
+                    />
+                    <Pie
+                        data={data}
+                        dataKey="revenue"
+                        nameKey="branch"
+                        innerRadius={65}
+                        strokeWidth={5}
+                        activeIndex={activeIndex}
+                        activeShape={({ outerRadius = 0, ...props }) => (
+                            <g>
+                                <Sector {...props} outerRadius={outerRadius + 8} />
+                                <Sector
+                                    {...props}
+                                    outerRadius={outerRadius}
+                                    innerRadius={65}
+                                />
+                            </g>
+                        )}
+                        onMouseEnter={(_, index) => {
+                            setActiveIndex(index)
+                        }}
+                    />
+                </PieChart>
+            </ChartContainer>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center">
+                <span className="text-lg font-bold">
+                    {data[activeIndex].branch}
+                </span>
+                <span className="text-2xl font-bold">
+                    ₦{data[activeIndex].revenue.toLocaleString()}
+                </span>
+                <span className="text-sm text-muted-foreground">
+                    ({((data[activeIndex].revenue / totalRevenue) * 100).toFixed(1)}% of total)
+                </span>
+            </div>
+        </div>
+    )
 }
 
 export function BranchPerformanceChart() {
-    const { theme } = useTheme()
-    const [activeBranch, setActiveBranch] = React.useState(branchPerformance[0].branch)
-
-    const activeIndex = React.useMemo(
-        () => branchPerformance.findIndex((item) => item.branch === activeBranch),
-        [activeBranch]
-    )
-    const totalRevenue = React.useMemo(
-        () => branchPerformance.reduce((acc, curr) => acc + curr.revenue, 0),
-        []
-    )
-
-
   return (
     <Card className="flex flex-col">
       <CardHeader>
@@ -66,49 +116,13 @@ export function BranchPerformanceChart() {
         <CardDescription>Revenue distribution by branch - Last 30 days</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
-        <ChartContainer
-          config={chartConfig}
-          className="mx-auto aspect-square max-h-[300px]"
-        >
-          <PieChart>
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent hideLabel />}
-            />
-            <Pie
-              data={branchPerformance}
-              dataKey="revenue"
-              nameKey="branch"
-              innerRadius={60}
-              strokeWidth={5}
-              activeIndex={activeIndex}
-              activeShape={({ outerRadius = 0, ...props }) => (
-                 <g>
-                    <Sector {...props} outerRadius={outerRadius + 10} />
-                    <Sector
-                        {...props}
-                        outerRadius={outerRadius}
-                        innerRadius={60}
-                        fill={theme === 'dark' ? 'hsla(var(--muted-foreground), 0.3)' : 'hsla(var(--muted-foreground), 0.1)'}
-                    />
-                </g>
-              )}
-              onMouseEnter={(_, index) => {
-                setActiveBranch(branchPerformance[index].branch)
-              }}
-            />
-          </PieChart>
-        </ChartContainer>
+          <ActiveDonutChart data={branchPerformance} />
       </CardContent>
-       <CardContent className="flex-1 pb-4">
-         <div className="flex flex-col items-center justify-center mt-4">
-             <span className="font-bold text-2xl">
-              ₦{branchPerformance[activeIndex].revenue.toLocaleString()}
-            </span>
-             <span className="text-sm text-muted-foreground">
-              {activeBranch} ({((branchPerformance[activeIndex].revenue / totalRevenue) * 100).toFixed(1)}%)
-            </span>
-          </div>
+       <CardContent className="flex-1 pt-0 pb-4">
+         <ChartLegend
+            content={<ChartLegendContent nameKey="branch" />}
+            className="-mt-2"
+        />
        </CardContent>
     </Card>
   )
