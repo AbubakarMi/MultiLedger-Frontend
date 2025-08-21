@@ -126,9 +126,20 @@ export function AddStaffDialog({ onStaffAdd }: AddStaffDialogProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Role</FormLabel>
-                  <FormControl>
-                    <Input placeholder="e.g., Staff, Finance Officer" {...field} />
-                  </FormControl>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a role" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="Staff">Staff</SelectItem>
+                      <SelectItem value="Branch Manager">Branch Manager</SelectItem>
+                      <SelectItem value="Finance Officer">Finance Officer</SelectItem>
+                      <SelectItem value="HR Officer">HR Officer</SelectItem>
+                       <SelectItem value="Auditor">Auditor</SelectItem>
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
