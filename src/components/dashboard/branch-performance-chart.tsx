@@ -48,18 +48,29 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-const ActiveDonutChart = ({ data }: { data: typeof branchPerformance }) => {
+export function BranchPerformanceChart() {
     const id = "pie-interactive"
     const { theme } = useTheme()
     const [activeIndex, setActiveIndex] = React.useState(0)
 
-    const totalRevenue = React.useMemo(
-        () => data.reduce((acc, curr) => acc + curr.revenue, 0),
-        [data]
-    )
+    const chartData = branchPerformance;
 
-    return (
-        <div className="w-full h-[300px] relative">
+    const totalRevenue = React.useMemo(
+        () => chartData.reduce((acc, curr) => acc + curr.revenue, 0),
+        [chartData]
+    )
+    
+    const activeBranch = chartData[activeIndex];
+
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader>
+        <CardTitle>Branch Performance</CardTitle>
+        <CardDescription>Revenue distribution by branch - Last 30 days</CardDescription>
+      </CardHeader>
+      <CardContent className="flex-1 pb-4">
+         <div className="w-full h-[300px] relative">
             <ChartContainer
             id={id}
             config={chartConfig}
@@ -71,7 +82,7 @@ const ActiveDonutChart = ({ data }: { data: typeof branchPerformance }) => {
                     content={<ChartTooltipContent hideLabel />}
                     />
                     <Pie
-                        data={data}
+                        data={chartData}
                         dataKey="revenue"
                         nameKey="branch"
                         innerRadius={65}
@@ -91,39 +102,25 @@ const ActiveDonutChart = ({ data }: { data: typeof branchPerformance }) => {
                             setActiveIndex(index)
                         }}
                     />
+                     <ChartLegend
+                        content={<ChartLegendContent nameKey="branch" />}
+                        className="-mt-2"
+                    />
                 </PieChart>
             </ChartContainer>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-none">
                 <span className="text-lg font-bold">
-                    {data[activeIndex].branch}
+                    {activeBranch.branch}
                 </span>
                 <span className="text-2xl font-bold">
-                    ₦{data[activeIndex].revenue.toLocaleString()}
+                    ₦{activeBranch.revenue.toLocaleString()}
                 </span>
                 <span className="text-sm text-muted-foreground">
-                    ({((data[activeIndex].revenue / totalRevenue) * 100).toFixed(1)}% of total)
+                    ({((activeBranch.revenue / totalRevenue) * 100).toFixed(1)}% of total)
                 </span>
             </div>
         </div>
-    )
-}
-
-export function BranchPerformanceChart() {
-  return (
-    <Card className="flex flex-col">
-      <CardHeader>
-        <CardTitle>Branch Performance</CardTitle>
-        <CardDescription>Revenue distribution by branch - Last 30 days</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-1 pb-0">
-          <ActiveDonutChart data={branchPerformance} />
       </CardContent>
-       <CardContent className="flex-1 pt-0 pb-4">
-         <ChartLegend
-            content={<ChartLegendContent nameKey="branch" />}
-            className="-mt-2"
-        />
-       </CardContent>
     </Card>
   )
 }
