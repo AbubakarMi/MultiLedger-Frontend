@@ -1,7 +1,8 @@
+
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import {
   Card,
   CardContent,
@@ -25,81 +26,78 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function RevenueChart() {
-   const [activeChart, setActiveChart] =
-    React.useState<keyof typeof chartConfig>("total")
-
-  const total = React.useMemo(
-    () => ({
-      total: monthlyRevenue.reduce((acc, curr) => acc + curr.total, 0),
-    }),
+   const total = React.useMemo(
+    () => monthlyRevenue.reduce((acc, curr) => acc + curr.total, 0),
     []
   )
 
   return (
     <Card>
-      <CardHeader 
-        className="flex flex-col items-stretch space-y-0 border-b p-0 sm:flex-row"
-      >
-        <div className="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
-            <CardTitle>Revenue Overview</CardTitle>
-            <CardDescription>Monthly revenue for the last 6 months</CardDescription>
-        </div>
-         <div
-          className="flex flex-1 flex-col justify-center gap-1 border-t px-6 py-5 sm:border-l sm:border-t-0 sm:py-6"
-        >
-          <span className="text-xs text-muted-foreground">Total Revenue</span>
-          <span className="text-lg font-bold leading-none sm:text-2xl">
-             ₦{total.total.toLocaleString()}
-          </span>
-        </div>
+      <CardHeader>
+        <CardTitle>Revenue Overview</CardTitle>
+        <CardDescription>
+          Total revenue for the last 6 months is ₦{total.toLocaleString()}
+        </CardDescription>
       </CardHeader>
-      <CardContent  className="px-2 sm:p-4">
+      <CardContent className="px-2 sm:p-4">
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
-          <BarChart
+          <AreaChart
             accessibilityLayer
             data={monthlyRevenue}
-             margin={{
+            margin={{
               left: 12,
               right: 12,
-              top: 20,
+              top: 10,
             }}
           >
-            <CartesianGrid vertical={false} />
+            <defs>
+              <linearGradient id="fillTotal" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-total)"
+                  stopOpacity={0.8}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-total)"
+                  stopOpacity={0.1}
+                />
+              </linearGradient>
+            </defs>
+            <CartesianGrid vertical={false} strokeDasharray="3 3" />
             <YAxis
               tickLine={false}
-              axisLine={false}
+              axisLine={{
+                stroke: 'hsl(var(--border))'
+              }}
               tickMargin={8}
               tickFormatter={(value) => `₦${value / 1000}k`}
             />
             <XAxis
               dataKey="name"
               tickLine={false}
+              axisLine={{
+                stroke: 'hsl(var(--border))'
+              }}
               tickMargin={10}
-              axisLine={false}
-              padding={{ left: 10, right: 10 }}
             />
             <ChartTooltip
-              cursor={false}
+              cursor={true}
               content={<ChartTooltipContent 
-                indicator="dot"
+                indicator="line"
+                labelClassName="text-sm"
+                className="rounded-lg border bg-background/95 p-2 shadow-lg backdrop-blur-sm"
                 formatter={(value) => `₦${value.toLocaleString()}`}
               />}
             />
-             <Bar
+            <Area
               dataKey="total"
-              fill="var(--color-total)"
-              radius={8}
-              activeBar={
-                <rect
-                  width="100%"
-                  height="100%"
-                  x={0}
-                  y={0}
-                  fill="hsl(var(--accent))"
-                />
-              }
+              type="natural"
+              fill="url(#fillTotal)"
+              stroke="var(--color-total)"
+              stackId="a"
             />
-          </BarChart>
+          </AreaChart>
         </ChartContainer>
       </CardContent>
     </Card>
