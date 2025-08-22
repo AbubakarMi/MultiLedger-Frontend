@@ -28,8 +28,8 @@ export function ReportView({ report }: ReportViewProps) {
     };
 
     return (
-        <>
-            <div className="flex justify-end mb-4">
+        <div className="space-y-4">
+            <div className="flex justify-end">
                  <Button onClick={handleDownloadPdf}>
                     <Download className="mr-2 h-4 w-4" />
                     Download PDF
@@ -79,6 +79,6 @@ export function ReportView({ report }: ReportViewProps) {
                     </div>
                 </CardFooter>
             </Card>
-        </>
+        </div>
     );
 }
