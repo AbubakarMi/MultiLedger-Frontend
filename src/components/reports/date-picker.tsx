@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -15,11 +16,11 @@ import {
 
 interface DatePickerProps {
     placeholder: string;
+    date: Date | undefined;
+    setDate: (date: Date | undefined) => void;
 }
 
-export function DatePicker({ placeholder }: DatePickerProps) {
-  const [date, setDate] = React.useState<Date>()
-
+export function DatePicker({ placeholder, date, setDate }: DatePickerProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
