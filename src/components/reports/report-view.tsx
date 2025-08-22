@@ -2,9 +2,10 @@
 "use client"
 
 import React from 'react';
+import html2pdf from 'html2pdf.js';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Printer, Wallet } from 'lucide-react';
+import { Download, Wallet } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import type { ReportGenerationOutput } from '@/ai/flows/report-generation-flow';
 
@@ -14,34 +15,27 @@ interface ReportViewProps {
 
 export function ReportView({ report }: ReportViewProps) {
 
-    const handlePrint = () => {
-        window.print();
+    const handleDownloadPdf = () => {
+        const element = document.getElementById('pdf-section');
+        const opt = {
+            margin:       0.5,
+            filename:     `${report.title.replace(/\s+/g, '-')}.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        html2pdf().from(element).set(opt).save();
     };
 
     return (
         <>
-            <style>
-                {`
-                    @media print {
-                        body * {
-                            visibility: hidden;
-                        }
-                        #print-section, #print-section * {
-                            visibility: visible;
-                        }
-                        #print-section {
-                            position: absolute;
-                            left: 0;
-                            top: 0;
-                            width: 100%;
-                        }
-                        .no-print {
-                            display: none;
-                        }
-                    }
-                `}
-            </style>
-            <Card id="print-section">
+            <div className="flex justify-end mb-4">
+                 <Button onClick={handleDownloadPdf}>
+                    <Download className="mr-2 h-4 w-4" />
+                    Download PDF
+                </Button>
+            </div>
+            <Card id="pdf-section">
                 <CardHeader className="bg-muted/30">
                     <div className="flex justify-between items-center">
                         <div className="flex items-center gap-3">
@@ -53,10 +47,6 @@ export function ReportView({ report }: ReportViewProps) {
                                 <CardDescription>Generated on: {new Date().toLocaleDateString()}</CardDescription>
                             </div>
                         </div>
-                        <Button onClick={handlePrint} variant="outline" className="no-print">
-                            <Printer className="mr-2 h-4 w-4" />
-                            Print Report
-                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent className="p-6 text-sm">
